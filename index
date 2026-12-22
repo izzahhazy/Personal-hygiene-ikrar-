@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Personal Hygiene Ikrar</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#eef3f2;color:#14302c}
+header{background:#0b5d51;color:#fff;padding:14px 16px}h1{margin:0;font-size:20px}
+nav{display:flex;position:sticky;top:0;background:#fff;border-bottom:1px solid #cbd9d6}
+nav button{flex:1;border:0;background:none;padding:14px 4px;border-bottom:3px solid transparent;color:inherit}nav .on{border-color:#0b5d51;font-weight:700}
+main{max-width:640px;margin:auto;padding:16px}ol{padding-left:24px}li{margin-bottom:10px}
+label{display:block;margin:12px 0 4px;font-weight:600}
+input,textarea{width:100%;padding:12px;font:inherit;border:1px solid #a9bfbb;border-radius:8px;background:#fff;color:inherit}
+input[type=checkbox]{width:22px;height:22px;vertical-align:middle;margin-right:8px}
+canvas{width:100%;aspect-ratio:10/3;background:#fff;border:1px dashed #0b5d51;border-radius:8px;touch-action:none}
+.b{padding:12px 16px;border:0;border-radius:8px;background:#0b5d51;color:#fff;font:inherit;margin:8px 6px 0 0}.s{background:#d5e4e1;color:#14302c}
+.rec{background:#fff;padding:12px;border-radius:8px;margin-top:10px}
+#print{display:none}
+@media print{@page{size:letter;margin:0}body{background:#fff;color:#000}header,nav,main{display:none}
+#print{display:block;width:8.5in;height:10.9in;overflow:hidden;padding:44pt 40pt 0 36pt;font:11pt/19pt "Times New Roman",serif}
+#print h2{text-align:center;font-size:16pt;margin:0 0 24pt}#print p{margin:0 0 15pt}#print .h{padding-left:36pt;text-indent:-36pt}
+#print ol{padding-left:36pt;margin:0;text-align:justify}#print li{margin:0;padding-left:0}
+.sg{position:relative;height:105pt}.sg div{position:absolute;white-space:nowrap;line-height:13pt}.sg img{position:absolute;height:34pt;max-width:140pt}}
+</style></head><body>
+<header><h1>Personal Hygiene</h1><div>Ikrar Kebersihan Diri</div></header>
+<nav><button data-t="fill">Fill Form</button><button data-t="rec">Records / Print</button><button data-t="edit">Edit Form</button></nav>
+<main></main><div id="print"></div>
+<script>
+const API=""; // paste your Apps Script Web App URL here
+const LOCAL_PW="hexa"; // used only while API is empty
+let form={tujuan:"Mengelakkan pencemaran makanan daripada pengendali makanan (pekerja).",
+skop:"Prosedur ini dilaksanakan oleh pengendali makanan (pekerja) yang mengendalikan, menyediakan atau berurusan dengan makanan.",
+rules:`Dilarang makan, minum, mengunyah gula-gula getah, menghisap rokok atau menggunakan tembakau , *vaping* dalam kawasan *production* dan *packing.*
+Pakai uniform yang lengkap dan bersih (apron, head cover, face mask and kasut bertutup) serta pakaian yang tertutup dan sopan
+Menanggalkan penutup kepala dan apron sebelum ke tandas.
+Pakai sarung tangan dan sarung lengan (*jika diperlukan*) sepanjang mengendalikan makanan.
+Mengekalkan kebersihan diri (menyimpan kuku yang pendek dan bersih, memastikan rambut/ janggut/ jambang, misai dipotong pendek dan kemas).
+Tidak dibenarkan memakai pewarna kuku, kuku tiruan dan penggilap kuku.
+Membasuh tangan sebelum memulakan kerja, sebaik selepas menggunakan tandas dan selepas mengendalikan bahan makanan mentah atau apa-apa bahan yang tercemar.
+Dilarang memakai barang kemas, pin atau lain-lain perhiasan termasuklah jam tangan semasa di dalam kawasan *production* dan *packing*
+Menyimpan pakaian (uniform) atau barang peribadi di tempat yang disediakan.
+Tidak membawa makanan atau minuman yang mengandungi unsur-unsur haram (khinzir, minuman beralkohol, dan lain-lain) masuk ke dalam premis dan tidak memakai pakaian yang melambangkan kepada unsur-unsur haram.
+Dilarang membawa dan bermain telefon bimbit dan peralatan elektronik lain (cth: wireless ear bud) di dalam kawasan *production* dan *packing.*`};
+const $=s=>document.querySelector(s),main=$("main");
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=s=>esc(s).replace(/\*(.+?)\*/g,"<i>$1</i>");
+const list=()=>"<ol>"+form.rules.split("\n").filter(x=>x.trim()).map(r=>"<li>"+fmt(r)+"</li>").join("")+"</ol>";
+let pw="",recs=[],editing=null,tab="fill";
+const get=(k,d)=>{try{return JSON.parse(localStorage[k])}catch(e){return d}};
+async function api(action,data){
+ if(API){const r=await(await fetch(API,{method:"POST",body:JSON.stringify({action,pw,...data})})).json();if(r.error)throw Error(r.error);return r}
+ if(!["save","getForm"].includes(action)&&pw!==LOCAL_PW)throw Error("Wrong password");
+ let a=get("ikrar",[]);
+ if(action=="save")a=[data.rec,...a.filter(x=>x.id!=data.rec.id)];
+ if(action=="delete")a=a.filter(x=>x.id!=data.id);
+ if(action=="setForm")localStorage.ikrarForm=JSON.stringify(data.form);
+ localStorage.ikrar=JSON.stringify(a);return{records:a,form:get("ikrarForm",null)}}
+const field=(id,l,v,t="text")=>`<label for="${id}">${l}</label><input id="${id}" type="${t}" value="${esc(v)}">`;
+function pad(id,old){const c=$("#"+id),x=c.getContext("2d");c.width=400;c.height=120;c.val=old||"";
+ if(old){const i=new Image;i.onload=()=>x.drawImage(i,0,0);i.src=old}
+ let d=false;const p=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*400/r.width,(e.clientY-r.top)*120/r.height]};
+ c.onpointerdown=e=>{d=true;c.setPointerCapture(e.pointerId);x.lineWidth=2.5;x.lineCap="round";x.beginPath();x.moveTo(...p(e))};
+ c.onpointermove=e=>{if(d){x.lineTo(...p(e));x.stroke()}};
+ c.onpointerup=()=>{d=false;c.val=c.toDataURL()};
+ $("#"+id+"c").onclick=()=>{x.clearRect(0,0,400,120);c.val=""}}
+const sig=(id,l)=>`<label>${l}</label><canvas id="${id}"></canvas><button type="button" class="b s" id="${id}c">Clear signature</button>`;
+const today=()=>new Date().toLocaleDateString("en-CA");
+function fill(){const r=editing||{date:today()};
+ main.innerHTML=`<p><b>Tujuan:</b> ${fmt(form.tujuan)}</p><p><b>Skop:</b> ${fmt(form.skop)}</p><b>Arahan:</b>${list()}
+ <label><input type="checkbox" id="ok" ${editing?"checked":""}>Saya dengan ini mengaku telah membaca dan memahami segala peraturan di atas.</label>
+ ${field("name","Nama",r.name)}${field("date","Tarikh",r.date,"date")}${field("tel","No Tel",r.tel,"tel")}${field("typhoid","Tarikh typhoid",r.typhoid,"date")}${field("training","Tarikh food handler training",r.training,"date")}${sig("sign","Tandatangan")}<br><button class="b" id="save">${editing?"Save changes":"Submit ikrar"}</button>`;
+ pad("sign",r.sign);
+ $("#save").onclick=async e=>{const v=k=>$("#"+k).value.trim();
+  if(!$("#ok").checked||!v("name")||!$("#sign").val)return alert("Sila tanda ikrar, isi nama dan tandatangan.");
+  const rec={...editing,id:editing?.id||String(Date.now()),sign:$("#sign").val};
+  ["name","date","tel","typhoid","training"].forEach(k=>rec[k]=v(k));
+  e.target.disabled=true;
+  try{await api("save",{rec});alert("Ikrar saved");const back=editing;editing=null;show(back?"rec":"fill")}
+  catch(x){alert("Not saved: "+x.message);e.target.disabled=false}}}
+function gate(next){main.innerHTML=field("pw","Password","","password")+'<button class="b" id="go">Unlock</button>';
+ $("#go").onclick=async()=>{pw=$("#pw").value;try{const r=await api("list");recs=r.records;next()}catch(x){pw="";alert(x.message)}}}
+function records(){main.innerHTML=field("q","Search name or month (YYYY-MM)","")+'<div id="l"></div>';
+ const draw=()=>{const q=$("#q").value.toLowerCase();$("#l").innerHTML=recs.filter(r=>(r.name+" "+r.date).toLowerCase().includes(q)).map(r=>`<div class="rec"><b>${esc(r.name)}</b><br>${esc(r.date)} · ${r.vname?"Verified by "+esc(r.vname):"Not verified"}<br>${["Print","Verify","Edit","Delete"].map(a=>`<button class="b s" data-a="${a}" data-id="${esc(r.id)}">${a}</button>`).join("")}</div>`).join("")||"<p>No records found.</p>"};
+ $("#q").oninput=draw;draw();
+ $("#l").onclick=async e=>{const{a,id}=e.target.dataset,r=recs.find(x=>x.id==id);if(!r)return;
+  if(a=="Print")print1(r);if(a=="Verify")verify(r);if(a=="Edit"){editing=r;tab="fill";fill()}
+  if(a=="Delete"&&confirm("Delete record for "+r.name+"?")){try{await api("delete",{id});recs=recs.filter(x=>x!=r);draw()}catch(x){alert(x.message)}}}}
+function verify(r){main.innerHTML=`<h3>Verify: ${esc(r.name)}</h3>${field("vname","Nama",r.vname)}${field("vdate","Tarikh",r.vdate||today(),"date")}${field("vpos","Jawatan",r.vpos)}${sig("vsign","Tandatangan")}<br><button class="b" id="v">Save verification</button>`;
+ pad("vsign",r.vsign);
+ $("#v").onclick=async()=>{const rec={...r,vname:$("#vname").value,vdate:$("#vdate").value,vpos:$("#vpos").value,vsign:$("#vsign").val};
+  try{await api("save",{rec});Object.assign(r,rec);records()}catch(x){alert(x.message)}}}
+function print1(r){const d=s=>s?s.split("-").reverse().join("/"):"";
+ const at=(x,y,t)=>`<div style="left:${x}pt;top:${y}pt">${t}</div>`;
+ const img=(x,s)=>s?`<img src="${esc(s)}" style="left:${x}pt;top:4pt">`:"";
+ $("#print").innerHTML=`<h2>PERSONAL HYGIENE</h2><p><b>TUJUAN</b>: ${fmt(form.tujuan)}</p><p class="h" style="line-height:26pt"><b>SKOP</b>: ${fmt(form.skop)}</p><p><b>ARAHAN:</b></p>${list()}<p style="padding-left:36pt">Saya dengan ini mengaku telah membaca dan memahami segala peraturan di atas.</p>
+ <div class="sg">${at(379,0,"Disahkan oleh,")}${img(40,r.sign)}${img(382,r.vsign)}${at(36,23,".".repeat(42))}${at(379,29,".".repeat(27))}
+ ${at(36,40,"Nama : "+esc(r.name))}${at(36,53,"Tarikh : "+d(r.date))}${at(36,66,"No Tel : "+esc(r.tel))}${at(169,53,"Tarikh thypoid: "+d(r.typhoid))}${at(169,66,"Tarikh food handler training: "+d(r.training))}${at(379,40,"Nama: "+esc(r.vname))}${at(379,53,"Tarikh: "+d(r.vdate))}${at(379,66,"Jawatan: "+esc(r.vpos))}</div>`;
+ setTimeout(()=>window.print(),200)}
+function editor(){main.innerHTML=`<p>One rule per line. Use *stars* for italic.</p>`+field("tu","Tujuan",form.tujuan)+field("sk","Skop",form.skop)+`<label>Arahan</label><textarea id="ru" rows="16">${esc(form.rules)}</textarea><button class="b" id="f">Save form</button>`;
+ $("#f").onclick=async()=>{const n={tujuan:$("#tu").value,skop:$("#sk").value,rules:$("#ru").value};try{await api("setForm",{form:n});form=n;alert("Form saved")}catch(x){alert(x.message)}}}
+function show(t){tab=t;document.querySelectorAll("nav button").forEach(b=>b.className=b.dataset.t==t?"on":"");
+ if(t=="fill")fill();else{const next=t=="rec"?records:editor;pw?api("list").then(r=>{recs=r.records;next()}).catch(x=>alert(x.message)):gate(next)}}
+$("nav").onclick=e=>{if(e.target.dataset.t){editing=null;show(e.target.dataset.t)}};
+show("fill");
+api("getForm").then(r=>{if(r.form){form=r.form;if(tab=="fill"&&!$("#name").value)fill()}}).catch(()=>{});
+</script></body></html>
