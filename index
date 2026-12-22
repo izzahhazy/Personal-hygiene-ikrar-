@@ -1,102 +1,192 @@
-<!DOCTYPE html><html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Personal Hygiene Ikrar</title>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halal Induction Training Record</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#eef3f2;color:#14302c}
-header{background:#0b5d51;color:#fff;padding:14px 16px}h1{margin:0;font-size:20px}
-nav{display:flex;position:sticky;top:0;background:#fff;border-bottom:1px solid #cbd9d6}
-nav button{flex:1;border:0;background:none;padding:14px 4px;border-bottom:3px solid transparent;color:inherit}nav .on{border-color:#0b5d51;font-weight:700}
-main{max-width:640px;margin:auto;padding:16px}ol{padding-left:24px}li{margin-bottom:10px}
-label{display:block;margin:12px 0 4px;font-weight:600}
-input,textarea{width:100%;padding:12px;font:inherit;border:1px solid #a9bfbb;border-radius:8px;background:#fff;color:inherit}
-input[type=checkbox]{width:22px;height:22px;vertical-align:middle;margin-right:8px}
-canvas{width:100%;aspect-ratio:10/3;background:#fff;border:1px dashed #0b5d51;border-radius:8px;touch-action:none}
-.b{padding:12px 16px;border:0;border-radius:8px;background:#0b5d51;color:#fff;font:inherit;margin:8px 6px 0 0}.s{background:#d5e4e1;color:#14302c}
-.rec{background:#fff;padding:12px;border-radius:8px;margin-top:10px}
-#print{display:none}
-@media print{@page{size:letter;margin:0}body{background:#fff;color:#000}header,nav,main{display:none}
-#print{display:block;width:8.5in;height:10.9in;overflow:hidden;padding:44pt 40pt 0 36pt;font:11pt/19pt "Times New Roman",serif}
-#print h2{text-align:center;font-size:16pt;margin:0 0 24pt}#print p{margin:0 0 15pt}#print .h{padding-left:36pt;text-indent:-36pt}
-#print ol{padding-left:36pt;margin:0;text-align:justify}#print li{margin:0;padding-left:0}
-.sg{position:relative;height:105pt}.sg div{position:absolute;white-space:nowrap;line-height:13pt}.sg img{position:absolute;height:34pt;max-width:140pt}}
+:root{--g:#1f6f43;--bg:#f2f4f3;--c:#fff;--ink:#16191a;--m:#5b6560;--ln:#d5dbd8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Arial,Helvetica,sans-serif}
+.app{max-width:560px;margin:0 auto;padding:12px 12px 40px}
+.hdr{display:flex;background:#fff;border:1px solid #1c2420;border-radius:14px;overflow:hidden;margin-bottom:12px}
+.hlft{flex:1;padding:14px 14px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.co{font-weight:700;font-size:15px}.ttl{color:#1f5b45;font-weight:700;font-size:17px;margin-top:2px}
+.hrt{width:46%;border-left:1px solid var(--ln)}
+.hr{padding:7px 10px;border-top:1px solid var(--ln);font-size:11px;display:flex;flex-direction:column}.hr:first-child{border-top:0}
+.hr span{color:var(--m)}.hr b{font:600 12px ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+.tabs{display:flex;gap:6px;margin:8px 0}.tabs button{flex:1;padding:10px;border:1px solid var(--ln);background:var(--c);border-radius:8px;font-size:15px}
+.tabs button{font-weight:700;color:var(--m);font-size:13px;padding:12px 4px}.tabs button.on{background:#1c2420;color:#fff;border-color:#1c2420}
+.card{background:var(--c);border:1px solid var(--ln);border-radius:10px;padding:12px;margin-bottom:12px}
+.card h2{font-size:15px;margin:0 0 8px;color:var(--g)}
+label.f{display:block;font-size:13px;color:var(--m);margin:8px 0 3px}
+input[type=text],input[type=date]{width:100%;padding:11px;font-size:16px;border:1px solid var(--ln);border-radius:8px;background:#fff;color:var(--ink)}
+.opt{display:flex;gap:10px;align-items:center;padding:11px;border:1px solid var(--ln);border-radius:8px;margin-top:6px;font-size:15px}
+.opt input{width:20px;height:20px;flex:none}
+.q{font-weight:700;margin:12px 0 2px;font-size:15px}
+canvas{width:100%;height:130px;border:1px dashed var(--m);border-radius:8px;background:#fff;touch-action:none}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:10px;background:var(--g);color:#fff;font-size:17px;margin-top:10px}
+.btn.s{background:#fff;color:var(--g);border:1px solid var(--g);padding:10px;font-size:14px;width:auto;display:inline-block;margin:0 6px 0 0}
+.err{color:#b3261e;font-size:14px;margin-top:8px;display:none}
+.note{font-size:12px;color:var(--m)}
+.rec{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--ln);font-size:14px}
+.pass{color:var(--g);font-weight:700}.fail{color:#b3261e;font-weight:700}
+.big{font-size:40px;font-weight:700;text-align:center}
+.hide{display:none}
+#sheet{display:none}
+/* printed form */
+#sheet{font:9.5pt/1.25 Arial,Helvetica,sans-serif;color:#000;background:#fff}
+#sheet table{width:100%;border-collapse:collapse;margin-bottom:7px}
+#sheet td{border:1px solid #000;padding:4px 6px;vertical-align:middle}
+#sheet .sec{background:#e8eee9;font-weight:700}
+#sheet .l{font-weight:700;width:23%}
+#sheet .hl{color:#444;font-size:9pt;width:16%}#sheet .hv{font-size:9pt}
+#sheet .c{text-align:center}
+@media print{@page{size:A4;margin:8mm}body{background:#fff}.app{display:none}#sheet{display:flex;flex-direction:column;justify-content:space-between;height:278mm;width:100%;overflow:hidden}#sheet table{margin-bottom:0;flex:none;width:100%;max-width:100%}#sheet td{padding:7px 6px}}
 </style></head><body>
-<header><h1>Personal Hygiene</h1><div>Ikrar Kebersihan Diri</div></header>
-<nav><button data-t="fill">Fill Form</button><button data-t="rec">Records / Print</button><button data-t="edit">Edit Form</button></nav>
-<main></main><div id="print"></div>
+<div class="app">
+<div class="hdr"><div class="hlft"><div class="co">HEXA FOOD SDN. BHD. (Branch)</div><div class="ttl">Halal Induction Training Record &mdash; Digital</div></div>
+<div class="hrt"><div class="hr"><span>Doc. No</span><b>HEXA3/HAS/SOP/009-05</b></div><div class="hr"><span>Revision No</span><b>01</b></div><div class="hr"><span>Revision Date</span><b>19/10/2026</b></div></div></div>
+<div class="tabs"><button id="t1" class="on" onclick="tab(1)">Fill form</button><button id="t2" onclick="tab(2)">Records / Print</button><button id="t4" onclick="openSheet()">Google Sheet</button></div>
+
+<div id="p1">
+<div class="card"><h2>A. Training Details</h2>
+<label class="f">Training Date</label><input type="date" id="tdate">
+<label class="f">Duration</label><input type="text" id="dur" placeholder="e.g. 30 minutes">
+<label class="f">Method</label>
+<label class="opt"><input type="radio" name="meth" value="Induction Video" checked> Induction Video</label>
+<label class="opt"><input type="radio" name="meth" value="Classroom"> Classroom</label>
+<label class="f">Material Version / Revision Date</label><input type="text" id="ver">
+<div class="note" style="margin-top:6px">Training: Halal Awareness Training &middot; Provider: Halal &amp; QA</div></div>
+
+<div class="card"><h2>B. Employee Details</h2>
+<label class="f">Full Name</label><input type="text" id="name" autocomplete="off">
+<label class="f">Employee No. / IC No.</label><input type="text" id="emp">
+<label class="f">Department / Section</label><input type="text" id="dept">
+<label class="f">Position</label><input type="text" id="pos">
+<label class="f">Date Joined</label><input type="date" id="joined"></div>
+
+<div class="card"><h2>C. Quiz (pass mark 80%)</h2><div id="qs"></div></div>
+
+<div class="card"><h2>D. Employee Declaration</h2>
+<label class="opt" style="align-items:flex-start"><input type="checkbox" id="decl"><span>I declare that I have watched / attended the Halal Induction Training stated above, understood its content, and will comply with the company's Halal policy and procedures throughout my employment.</span></label>
+<label class="f">Signature (sign with your finger)</label><canvas id="sig"></canvas>
+<button class="btn s" style="margin-top:6px" onclick="clearSig()">Clear signature</button></div>
+<div class="err" id="err"></div>
+<button class="btn" onclick="submitForm()">Submit</button>
+</div>
+
+<div id="p3" class="hide"><div class="card"><div class="big" id="rs"></div><p id="rm" style="text-align:center"></p>
+<button class="btn" onclick="printRec(last)">Print Record</button><button class="btn s" style="margin-top:10px" onclick="newForm()">New Form</button></div></div>
+
+<div id="p4" class="hide"><div class="card"><h2>Verify Record</h2><div class="note" id="vinfo"></div>
+<label class="f">Verifier Name</label><input type="text" id="vname" autocomplete="off">
+<label class="f">Position</label><input type="text" id="vpos" placeholder="e.g. Halal Executive / Supervisor / HR">
+<label class="f">Signature (sign with your finger)</label><canvas id="vsig"></canvas>
+<button class="btn s" style="margin-top:6px" onclick="pad2.clear()">Clear signature</button>
+<div class="err" id="verr"></div>
+<button class="btn" onclick="confirmVerify()">Confirm Verification</button>
+<button class="btn s" style="margin-top:10px" onclick="tab(2)">Cancel</button></div></div>
+
+<div id="p2" class="hide"><div class="card"><h2>Records</h2><div class="note" id="sync"></div><div id="list"></div></div></div>
+</div>
+<div id="sheet"></div>
+
 <script>
-const API=""; // paste your Apps Script Web App URL here
-const LOCAL_PW="hexa"; // used only while API is empty
-let form={tujuan:"Mengelakkan pencemaran makanan daripada pengendali makanan (pekerja).",
-skop:"Prosedur ini dilaksanakan oleh pengendali makanan (pekerja) yang mengendalikan, menyediakan atau berurusan dengan makanan.",
-rules:`Dilarang makan, minum, mengunyah gula-gula getah, menghisap rokok atau menggunakan tembakau , *vaping* dalam kawasan *production* dan *packing.*
-Pakai uniform yang lengkap dan bersih (apron, head cover, face mask and kasut bertutup) serta pakaian yang tertutup dan sopan
-Menanggalkan penutup kepala dan apron sebelum ke tandas.
-Pakai sarung tangan dan sarung lengan (*jika diperlukan*) sepanjang mengendalikan makanan.
-Mengekalkan kebersihan diri (menyimpan kuku yang pendek dan bersih, memastikan rambut/ janggut/ jambang, misai dipotong pendek dan kemas).
-Tidak dibenarkan memakai pewarna kuku, kuku tiruan dan penggilap kuku.
-Membasuh tangan sebelum memulakan kerja, sebaik selepas menggunakan tandas dan selepas mengendalikan bahan makanan mentah atau apa-apa bahan yang tercemar.
-Dilarang memakai barang kemas, pin atau lain-lain perhiasan termasuklah jam tangan semasa di dalam kawasan *production* dan *packing*
-Menyimpan pakaian (uniform) atau barang peribadi di tempat yang disediakan.
-Tidak membawa makanan atau minuman yang mengandungi unsur-unsur haram (khinzir, minuman beralkohol, dan lain-lain) masuk ke dalam premis dan tidak memakai pakaian yang melambangkan kepada unsur-unsur haram.
-Dilarang membawa dan bermain telefon bimbit dan peralatan elektronik lain (cth: wireless ear bud) di dalam kawasan *production* dan *packing.*`};
-const $=s=>document.querySelector(s),main=$("main");
-const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const fmt=s=>esc(s).replace(/\*(.+?)\*/g,"<i>$1</i>");
-const list=()=>"<ol>"+form.rules.split("\n").filter(x=>x.trim()).map(r=>"<li>"+fmt(r)+"</li>").join("")+"</ol>";
-let pw="",recs=[],editing=null,tab="fill";
-const get=(k,d)=>{try{return JSON.parse(localStorage[k])}catch(e){return d}};
-async function api(action,data){
- if(API){const r=await(await fetch(API,{method:"POST",body:JSON.stringify({action,pw,...data})})).json();if(r.error)throw Error(r.error);return r}
- if(!["save","getForm"].includes(action)&&pw!==LOCAL_PW)throw Error("Wrong password");
- let a=get("ikrar",[]);
- if(action=="save")a=[data.rec,...a.filter(x=>x.id!=data.rec.id)];
- if(action=="delete")a=a.filter(x=>x.id!=data.id);
- if(action=="setForm")localStorage.ikrarForm=JSON.stringify(data.form);
- localStorage.ikrar=JSON.stringify(a);return{records:a,form:get("ikrarForm",null)}}
-const field=(id,l,v,t="text")=>`<label for="${id}">${l}</label><input id="${id}" type="${t}" value="${esc(v)}">`;
-function pad(id,old){const c=$("#"+id),x=c.getContext("2d");c.width=400;c.height=120;c.val=old||"";
- if(old){const i=new Image;i.onload=()=>x.drawImage(i,0,0);i.src=old}
- let d=false;const p=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*400/r.width,(e.clientY-r.top)*120/r.height]};
- c.onpointerdown=e=>{d=true;c.setPointerCapture(e.pointerId);x.lineWidth=2.5;x.lineCap="round";x.beginPath();x.moveTo(...p(e))};
- c.onpointermove=e=>{if(d){x.lineTo(...p(e));x.stroke()}};
- c.onpointerup=()=>{d=false;c.val=c.toDataURL()};
- $("#"+id+"c").onclick=()=>{x.clearRect(0,0,400,120);c.val=""}}
-const sig=(id,l)=>`<label>${l}</label><canvas id="${id}"></canvas><button type="button" class="b s" id="${id}c">Clear signature</button>`;
-const today=()=>new Date().toLocaleDateString("en-CA");
-function fill(){const r=editing||{date:today()};
- main.innerHTML=`<p><b>Tujuan:</b> ${fmt(form.tujuan)}</p><p><b>Skop:</b> ${fmt(form.skop)}</p><b>Arahan:</b>${list()}
- <label><input type="checkbox" id="ok" ${editing?"checked":""}>Saya dengan ini mengaku telah membaca dan memahami segala peraturan di atas.</label>
- ${field("name","Nama",r.name)}${field("date","Tarikh",r.date,"date")}${field("tel","No Tel",r.tel,"tel")}${field("typhoid","Tarikh typhoid",r.typhoid,"date")}${field("training","Tarikh food handler training",r.training,"date")}${sig("sign","Tandatangan")}<br><button class="b" id="save">${editing?"Save changes":"Submit ikrar"}</button>`;
- pad("sign",r.sign);
- $("#save").onclick=async e=>{const v=k=>$("#"+k).value.trim();
-  if(!$("#ok").checked||!v("name")||!$("#sign").val)return alert("Sila tanda ikrar, isi nama dan tandatangan.");
-  const rec={...editing,id:editing?.id||String(Date.now()),sign:$("#sign").val};
-  ["name","date","tel","typhoid","training"].forEach(k=>rec[k]=v(k));
-  e.target.disabled=true;
-  try{await api("save",{rec});alert("Ikrar saved");const back=editing;editing=null;show(back?"rec":"fill")}
-  catch(x){alert("Not saved: "+x.message);e.target.disabled=false}}}
-function gate(next){main.innerHTML=field("pw","Password","","password")+'<button class="b" id="go">Unlock</button>';
- $("#go").onclick=async()=>{pw=$("#pw").value;try{const r=await api("list");recs=r.records;next()}catch(x){pw="";alert(x.message)}}}
-function records(){main.innerHTML=field("q","Search name or month (YYYY-MM)","")+'<div id="l"></div>';
- const draw=()=>{const q=$("#q").value.toLowerCase();$("#l").innerHTML=recs.filter(r=>(r.name+" "+r.date).toLowerCase().includes(q)).map(r=>`<div class="rec"><b>${esc(r.name)}</b><br>${esc(r.date)} · ${r.vname?"Verified by "+esc(r.vname):"Not verified"}<br>${["Print","Verify","Edit","Delete"].map(a=>`<button class="b s" data-a="${a}" data-id="${esc(r.id)}">${a}</button>`).join("")}</div>`).join("")||"<p>No records found.</p>"};
- $("#q").oninput=draw;draw();
- $("#l").onclick=async e=>{const{a,id}=e.target.dataset,r=recs.find(x=>x.id==id);if(!r)return;
-  if(a=="Print")print1(r);if(a=="Verify")verify(r);if(a=="Edit"){editing=r;tab="fill";fill()}
-  if(a=="Delete"&&confirm("Delete record for "+r.name+"?")){try{await api("delete",{id});recs=recs.filter(x=>x!=r);draw()}catch(x){alert(x.message)}}}}
-function verify(r){main.innerHTML=`<h3>Verify: ${esc(r.name)}</h3>${field("vname","Nama",r.vname)}${field("vdate","Tarikh",r.vdate||today(),"date")}${field("vpos","Jawatan",r.vpos)}${sig("vsign","Tandatangan")}<br><button class="b" id="v">Save verification</button>`;
- pad("vsign",r.vsign);
- $("#v").onclick=async()=>{const rec={...r,vname:$("#vname").value,vdate:$("#vdate").value,vpos:$("#vpos").value,vsign:$("#vsign").val};
-  try{await api("save",{rec});Object.assign(r,rec);records()}catch(x){alert(x.message)}}}
-function print1(r){const d=s=>s?s.split("-").reverse().join("/"):"";
- const at=(x,y,t)=>`<div style="left:${x}pt;top:${y}pt">${t}</div>`;
- const img=(x,s)=>s?`<img src="${esc(s)}" style="left:${x}pt;top:4pt">`:"";
- $("#print").innerHTML=`<h2>PERSONAL HYGIENE</h2><p><b>TUJUAN</b>: ${fmt(form.tujuan)}</p><p class="h" style="line-height:26pt"><b>SKOP</b>: ${fmt(form.skop)}</p><p><b>ARAHAN:</b></p>${list()}<p style="padding-left:36pt">Saya dengan ini mengaku telah membaca dan memahami segala peraturan di atas.</p>
- <div class="sg">${at(379,0,"Disahkan oleh,")}${img(40,r.sign)}${img(382,r.vsign)}${at(36,23,".".repeat(42))}${at(379,29,".".repeat(27))}
- ${at(36,40,"Nama : "+esc(r.name))}${at(36,53,"Tarikh : "+d(r.date))}${at(36,66,"No Tel : "+esc(r.tel))}${at(169,53,"Tarikh thypoid: "+d(r.typhoid))}${at(169,66,"Tarikh food handler training: "+d(r.training))}${at(379,40,"Nama: "+esc(r.vname))}${at(379,53,"Tarikh: "+d(r.vdate))}${at(379,66,"Jawatan: "+esc(r.vpos))}</div>`;
- setTimeout(()=>window.print(),200)}
-function editor(){main.innerHTML=`<p>One rule per line. Use *stars* for italic.</p>`+field("tu","Tujuan",form.tujuan)+field("sk","Skop",form.skop)+`<label>Arahan</label><textarea id="ru" rows="16">${esc(form.rules)}</textarea><button class="b" id="f">Save form</button>`;
- $("#f").onclick=async()=>{const n={tujuan:$("#tu").value,skop:$("#sk").value,rules:$("#ru").value};try{await api("setForm",{form:n});form=n;alert("Form saved")}catch(x){alert(x.message)}}}
-function show(t){tab=t;document.querySelectorAll("nav button").forEach(b=>b.className=b.dataset.t==t?"on":"");
- if(t=="fill")fill();else{const next=t=="rec"?records:editor;pw?api("list").then(r=>{recs=r.records;next()}).catch(x=>alert(x.message)):gate(next)}}
-$("nav").onclick=e=>{if(e.target.dataset.t){editing=null;show(e.target.dataset.t)}};
-show("fill");
-api("getForm").then(r=>{if(r.form){form=r.form;if(tab=="fill"&&!$("#name").value)fill()}}).catch(()=>{});
+// Paste your Google Apps Script web app URL here (see Code.gs). Leave empty to store records on this device only.
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbyP4LzQHrU-1Xff7118iktFW7cCwlsygjUPnfjh_ZOjERodpnWunGogRbXQAk3AngW8/exec";
+// Paste your Google Sheet link here (opens from the "Google Sheet" button).
+const SHEET_URL="https://docs.google.com/spreadsheets/d/1_7XihDd6AbdFc45jhJugeCPbOds1wxNb9Cllhg1ebeE/edit?gid=1310383823#gid=1310383823";
+const LOGO="data:image/png;base64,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";
+const QS=[
+{q:"What does \"Halal\" mean?",o:["Cheap and affordable","Permissible under Islamic law","Imported from overseas"],a:1},
+{q:"A material has no valid Halal documents. What should you do?",o:["Use it as usual","Use only a small amount","Do not use it and report to Halal & QA"],a:2},
+{q:"The supplier changes the source of a material. What should you do?",o:["Report to Halal & QA before using it","Ignore it","Use it first, tell later"],a:0},
+{q:"The label on a material does not match its documents. What should you do?",o:["Continue using it","Stop using it and report","Remove the label"],a:1},
+{q:"Are pork or alcohol items allowed in the production area?",o:["Allowed in small quantities","Allowed if sealed","Not allowed"],a:2}];
+const L="ABC";let last=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+$("qs").innerHTML=QS.map((x,i)=>`<div class="q">${i+1}. ${esc(x.q)}</div>`+x.o.map((t,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}"> ${L[j]}. ${esc(t)}</label>`).join("")).join("");
+$("tdate").value=new Date().toISOString().slice(0,10);
+function tab(n){["p1","p2","p3","p4"].forEach((p,i)=>$(p).classList.toggle("hide",!(i+1==n)));$("t1").classList.toggle("on",n==1);$("t2").classList.toggle("on",n==2);window.scrollTo(0,0);if(n==2)loadList();if(n==4)pad2.size()}
+// signature pads
+function makePad(cv){const cx=cv.getContext("2d");let dr=false,has=false;
+ const size=()=>{const r=cv.getBoundingClientRect();if(!r.width)return;cv.width=r.width*2;cv.height=r.height*2;cx.scale(2,2);cx.lineWidth=2;cx.lineCap="round";cx.strokeStyle="#000";has=false};
+ const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ cv.addEventListener("pointerdown",e=>{dr=true;has=true;const[p,q]=pt(e);cx.beginPath();cx.moveTo(p,q);cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!dr)return;const[p,q]=pt(e);cx.lineTo(p,q);cx.stroke()});
+ ["pointerup","pointercancel"].forEach(t=>cv.addEventListener(t,()=>dr=false));
+ size();return{size,clear(){cx.clearRect(0,0,cv.width,cv.height);has=false},has:()=>has,data:()=>cv.toDataURL("image/png")}}
+const pad1=makePad($("sig")),pad2=makePad($("vsig"));
+function clearSig(){pad1.clear()}
+function submitForm(){
+ const g=id=>$(id).value.trim(),e=$("err");
+ const ans=QS.map((x,i)=>{const c=document.querySelector(`input[name=q${i}]:checked`);return c?+c.value:-1});
+ let m="";
+ if(!g("name")||!g("emp")||!g("dept")||!g("pos")||!g("joined")||!g("tdate"))m="Please fill in all employee and training details.";
+ else if(ans.includes(-1))m="Please answer all 5 questions.";
+ else if(!$("decl").checked)m="Please tick the declaration.";
+ else if(!pad1.has())m="Please sign in the signature box.";
+ if(m){e.textContent=m;e.style.display="block";return}
+ e.style.display="none";
+ const sc=ans.filter((v,i)=>v==QS[i].a).length;
+ const r={id:Date.now().toString(36),ts:new Date().toISOString(),tdate:g("tdate"),dur:g("dur"),meth:document.querySelector("input[name=meth]:checked").value,ver:g("ver"),name:g("name"),emp:g("emp"),dept:g("dept"),pos:g("pos"),joined:g("joined"),ans,score:sc,total:5,pct:sc*20,pass:sc*20>=80,sig:pad1.data()};
+ saveLocal(r);send(r);last=r;
+ $("rs").innerHTML=`<span class="${r.pass?"pass":"fail"}">${r.pct}%</span>`;
+ $("rm").textContent=r.pass?`PASS - ${sc}/5 correct. Thank you!`:`FAIL - ${sc}/5 correct. Please repeat the training and retake the quiz.`;
+ tab(3)}
+function openSheet(){if(SHEET_URL)window.open(SHEET_URL,"_blank");else alert("Google Sheet is not connected yet.")}
+function newForm(){location.reload()}
+// storage
+const K="halalInduction";
+const getLocal=()=>{try{return JSON.parse(localStorage.getItem(K)||"[]")}catch(x){return[]}};
+function saveLocal(r){try{const a=getLocal();a.unshift(r);localStorage.setItem(K,JSON.stringify(a))}catch(x){}}
+function send(r){if(!SCRIPT_URL)return;fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(Object.assign({},r,{html:pdfHtml(r)}))}).catch(()=>{})}
+const PDFCSS="body{font-family:Arial,Helvetica,sans-serif;font-size:9.5pt;color:#000}table{width:100%;border-collapse:collapse;margin-bottom:8px}td{border:1px solid #000;padding:6px;vertical-align:middle}.sec{background:#e8eee9;font-weight:bold}.l{font-weight:bold;width:23%}.hl{color:#444;font-size:9pt;width:16%}.hv{font-size:9pt}.c{text-align:center}";
+function pdfHtml(r){return "<html><head><meta charset='utf-8'><style>"+PDFCSS+"</style></head><body>"+sheet(r)+"</body></html>"}
+async function loadList(){
+ let a=getLocal();$("sync").textContent=SCRIPT_URL?"Loading records from Google Sheet...":"Not connected to Google Sheet - showing records saved on this device only.";
+ if(SCRIPT_URL){try{const j=await (await fetch(SCRIPT_URL)).json();const m={};a.forEach(x=>m[x.id]=x);j.forEach(x=>{if(!m[x.id]||(x.vName&&!m[x.id].vName))m[x.id]=x});a=Object.values(m).sort((x,y)=>y.ts>x.ts?1:-1);$("sync").textContent="Synced with Google Sheet."}catch(x){$("sync").textContent="Could not reach Google Sheet - showing this device only."}}
+ window._recs=a;
+ $("list").innerHTML=a.length?a.map((r,i)=>`<div class="rec"><div><b>${esc(r.name)}</b><br><span class="note">${esc(r.emp)} &middot; ${esc(r.tdate)} &middot; <span class="${r.pass?"pass":"fail"}">${r.pct}% ${r.pass?"Pass":"Fail"}</span><br>${r.vName?'<span class="pass">Verified</span> by '+esc(r.vName):'<span class="fail" style="color:#a15c00">Pending verification</span>'}</span></div><div style="display:flex;flex-direction:column;gap:6px">${r.vName?"":`<button class="btn s" style="margin:0" onclick="startVerify(${i})">Verify</button>`}<button class="btn s" style="margin:0" onclick="printRec(_recs[${i}])">Print</button></div></div>`).join(""):'<div class="note">No records yet.</div>'}
+let vIdx=0;
+function startVerify(i){vIdx=i;const r=_recs[i];$("vinfo").innerHTML=`Verifying: <b>${esc(r.name)}</b> (${esc(r.emp)}) &middot; ${r.pct}% ${r.pass?"Pass":"Fail"}`;
+ let v={};try{v=JSON.parse(localStorage.getItem("halalVerifier")||"{}")}catch(x){}
+ $("vname").value=v.n||"";$("vpos").value=v.p||"";$("verr").style.display="none";tab(4);pad2.clear()}
+function confirmVerify(){
+ const n=$("vname").value.trim(),p=$("vpos").value.trim(),e=$("verr");
+ if(!n||!p||!pad2.has()){e.textContent="Please enter name, position and sign.";e.style.display="block";return}
+ const r=Object.assign({},_recs[vIdx],{vName:n,vPos:p,vDate:new Date().toISOString().slice(0,10),vSig:pad2.data()});
+ try{localStorage.setItem("halalVerifier",JSON.stringify({n,p}))}catch(x){}
+ const a=getLocal().filter(x=>x.id!=r.id);a.unshift(r);try{localStorage.setItem(K,JSON.stringify(a))}catch(x){}
+ send(Object.assign({action:"verify"},r));tab(2)}
+// printable form (same layout as the Word / PDF form)
+function box(on){return on?"\u2612":"\u2610"}
+function fmt(d){if(!d)return"";const p=d.split("-");return p.length==3?`${p[2]}/${p[1]}/${p[0]}`:d}
+function sheet(r){
+ const W=(t,x="")=>`<td class="l">${t}</td>`;
+ return `<table><tr><td rowspan="6" style="width:19%;text-align:center"><img src="${LOGO}" style="width:100%;max-width:105px"></td>
+<td rowspan="3" class="c" style="width:37%"><b>HEXA FOOD SDN. BHD. (Branch)</b></td><td class="hl">Doc. No</td><td class="hv">HEXA3/HAS/SOP/009-05</td></tr>
+<tr><td class="hl">Revision No</td><td class="hv">01</td></tr><tr><td class="hl">Revision Date</td><td class="hv">19/10/2026</td></tr>
+<tr><td rowspan="3" class="c"><b>HALAL ASSURANCE SYSTEM</b><br>DOCUMENT TITLE:<br><b>HALAL INDUCTION TRAINING RECORD</b></td><td class="hl">Created By</td><td class="hv">Izzah Hazirah (Halal Executive)</td></tr>
+<tr><td class="hl">Approved By</td><td class="hv">Noraslina (Head of Internal Halal Committee)</td></tr><tr><td class="hl">Page</td><td class="hv">Page 1 of 1</td></tr></table>
+<table><tr><td class="sec" colspan="4">A. TRAINING DETAILS</td></tr>
+<tr>${W("Training Title")}<td colspan="3">Halal Awareness Training</td></tr>
+<tr>${W("Training Date")}<td style="width:27%">${fmt(r.tdate)}</td>${W("Duration")}<td style="width:27%">${esc(r.dur)}</td></tr>
+<tr>${W("Method")}<td colspan="3">${box(r.meth=="Induction Video")} Induction Video &nbsp;&nbsp; ${box(r.meth=="Classroom")} Classroom &nbsp;&nbsp; ${box(0)} Others: ________</td></tr>
+<tr>${W("Material Provider")}<td>Halal &amp; QA</td>${W("Material Version / Revision Date")}<td>${esc(r.ver)}</td></tr></table>
+<table><tr><td class="sec" colspan="4">B. EMPLOYEE DETAILS</td></tr>
+<tr>${W("Full Name")}<td colspan="3">${esc(r.name)}</td></tr>
+<tr>${W("Employee No. / IC No.")}<td style="width:27%">${esc(r.emp)}</td>${W("Department / Section")}<td style="width:27%">${esc(r.dept)}</td></tr>
+<tr>${W("Position")}<td>${esc(r.pos)}</td>${W("Date Joined")}<td>${fmt(r.joined)}</td></tr></table>
+<table><tr><td class="sec" colspan="4">C. POST-TRAINING QUIZ</td></tr>
+<tr>${W("No. of Questions")}<td style="width:27%">${r.total}</td>${W("Correct Answers")}<td style="width:27%">${r.score}</td></tr>
+<tr>${W("Score (%)")}<td>${r.pct}%</td>${W("Result (Pass mark &ge; 80%)")}<td>${box(r.pass)} Pass &nbsp; ${box(!r.pass)} Fail (repeat training)</td></tr>
+<tr>${W("Answers (Q1-Q5)")}<td colspan="3">${r.ans.map((v,i)=>(i+1)+L[v]+(v==QS[i].a?"\u2713":"\u2717")).join(" &nbsp; ")}</td></tr>
+<tr>${W("Retake Date (if failed)")}<td>&nbsp;</td>${W("Retake Score (%)")}<td>&nbsp;</td></tr></table>
+<table><tr><td class="sec">D. EMPLOYEE DECLARATION</td></tr>
+<tr><td style="padding:6px">I declare that I have watched / attended the Halal Induction Training stated above, understood its content, and will comply with the company's Halal policy and procedures throughout my employment.</td></tr></table>
+<table><tr>${W("Employee Signature")}<td style="width:27%;height:60px;text-align:center"><img src="${r.sig}" style="max-height:52px;max-width:100%"></td>${W("Date")}<td style="width:27%">${fmt(r.tdate)}</td></tr></table>
+<table><tr><td class="sec" colspan="4">E. VERIFIED BY (HR / Supervisor / Halal Committee)</td></tr>
+<tr>${W("Name")}<td style="width:27%;height:26px">${esc(r.vName)||"&nbsp;"}</td>${W("Position")}<td style="width:27%">${esc(r.vPos)||"&nbsp;"}</td></tr>
+<tr>${W("Signature")}<td style="height:60px;text-align:center">${r.vSig?`<img src="${r.vSig}" style="max-height:52px;max-width:100%">`:"&nbsp;"}</td>${W("Date")}<td>${fmt(r.vDate)||"&nbsp;"}</td></tr></table>`}
+function printRec(r){$("sheet").innerHTML=sheet(r);const i=$("sheet").querySelector("img");setTimeout(()=>window.print(),150)}
 </script></body></html>
