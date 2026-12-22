@@ -71,7 +71,7 @@ function fill(){const r=editing||{date:today()};
   const rec={...editing,id:editing?.id||String(Date.now()),sign:$("#sign").val};
   ["name","date","tel","typhoid","training"].forEach(k=>rec[k]=v(k));
   e.target.disabled=true;
-  try{await api("save",{rec});alert("Ikrar saved");const back=editing;editing=null;show(back?"rec":"fill")}
+  try{await api("save",{rec,form});alert("Ikrar saved");const back=editing;editing=null;show(back?"rec":"fill")}
   catch(x){alert("Not saved: "+x.message);e.target.disabled=false}}}
 function gate(next){main.innerHTML=field("pw","Password","","password")+'<button class="b" id="go">Unlock</button>';
  $("#go").onclick=async()=>{pw=$("#pw").value;try{const r=await api("list");recs=r.records;next()}catch(x){pw="";alert(x.message)}}}
@@ -84,7 +84,7 @@ function records(){main.innerHTML=field("q","Search name or month (YYYY-MM)","")
 function verify(r){main.innerHTML=`<h3>Verify: ${esc(r.name)}</h3>${field("vname","Nama",r.vname)}${field("vdate","Tarikh",r.vdate||today(),"date")}${field("vpos","Jawatan",r.vpos)}${sig("vsign","Tandatangan")}<br><button class="b" id="v">Save verification</button>`;
  pad("vsign",r.vsign);
  $("#v").onclick=async()=>{const rec={...r,vname:$("#vname").value,vdate:$("#vdate").value,vpos:$("#vpos").value,vsign:$("#vsign").val};
-  try{await api("save",{rec});Object.assign(r,rec);records()}catch(x){alert(x.message)}}}
+  try{await api("save",{rec,form});Object.assign(r,rec);records()}catch(x){alert(x.message)}}}
 function print1(r){const d=s=>s?s.split("-").reverse().join("/"):"";
  const at=(x,y,t)=>`<div style="left:${x}pt;top:${y}pt">${t}</div>`;
  const img=(x,s)=>s?`<img src="${esc(s)}" style="left:${x}pt;top:4pt">`:"";
